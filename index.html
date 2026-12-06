@@ -718,7 +718,7 @@
 
             {/* SLIDER SUPERIOR CINEMÁTICO (ALTURA AUMENTADA Y PROTECCIÓN DE HEADER) */}
             <section
-              className={`${selectedCheckoutService ? "fixed inset-0 z-0 h-screen" : "relative w-full h-[70vh] min-h-[500px] md:h-[80vh] block overflow-hidden bg-black select-none"}`}
+              className={`${selectedCheckoutService ? "fixed inset-0 z-0 h-screen" : "relative w-full h-[45vh] min-h-[320px] md:h-[80vh] md:min-h-[500px] block overflow-hidden bg-black select-none"}`}
               onTouchStart={
                 !selectedCheckoutService ? handleTouchStart : undefined
               }
@@ -765,11 +765,11 @@
                     <div className="max-w-4xl space-y-4 pointer-events-auto drop-shadow-xl overflow-hidden">
                       <PlatformLogo
                         platform={currentMovie?.platform}
-                        sizeClass="h-8 md:h-12 drop-shadow-lg"
+                        sizeClass="h-6 md:h-12 drop-shadow-lg"
                         shopCatalog={storeServices}
                       />
                       {/* Texto responsivo adaptativo que no rompe la interfaz */}
-                      <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black uppercase tracking-tight leading-[1.05] text-white text-shadow-cinematic drop-shadow-2xl">
+                      <h1 className="text-2xl sm:text-5xl md:text-6xl lg:text-7xl font-black uppercase tracking-tight leading-[1.05] text-white text-shadow-cinematic drop-shadow-2xl">
                         {currentMovie?.title}
                       </h1>
                     </div>
