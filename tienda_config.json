@@ -233,6 +233,22 @@
       "badge": ""
     },
     {
+      "id": "chatgpt-plus",
+      "name": "ChatGPT Plus",
+      "color": "#10A37F",
+      "plan": "ChatGPT Plus Compartida",
+      "price": "20.00",
+      "logoUrl": "https://cdn.prod.website-files.com/627cdcca8bc0d22df9b2672f/691ec9eaa3d1ca55743910c5_ChatGpt-logo.png",
+      "features": [
+      "Acceso a modelos avanzados",
+      "Mayor límite de mensajes y archivos",
+      "Generación de imágenes"
+      ],
+      "btnText": "#000000",
+      "status": "Disponible",
+      "badge": ""
+    },
+    {
       "id": "iptv-premium",
       "name": "IPTV Smarters Pro",
       "color": "#0063E5",
