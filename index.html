@@ -1,0 +1,1181 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Jean Streaming</title>
+    <link rel="icon" type="image/x-icon" href="./img/JP.ico" />
+    <!-- CDN de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- React y ReactDOM -->
+    <script
+      src="https://unpkg.com/react@18/umd/react.production.min.js"
+      crossorigin
+    ></script>
+    <script
+      src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"
+      crossorigin
+    ></script>
+    <!-- Babel para compilar JSX -->
+    <script src="https://unpkg.com/@babel/standalone@7.24.0/babel.min.js"></script>
+
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&display=swap");
+      body {
+        font-family: "Outfit", sans-serif;
+        transition:
+          background-color 0.4s ease,
+          color 0.4s ease;
+      }
+      .theme-dark {
+        --bg-main: #0f0f11;
+        --bg-card: #16161a;
+        --bg-card-hover: #1e1e24;
+        --text-main: #ffffff;
+        --text-muted: #9ca3af;
+        --border-color: rgba(255, 255, 255, 0.05);
+      }
+      .theme-light {
+        --bg-main: #f8fafc;
+        --bg-card: #ffffff;
+        --bg-card-hover: #f1f5f9;
+        --text-main: #0f172a;
+        --text-muted: #64748b;
+        --border-color: #e2e8f0;
+      }
+      body.theme-dark {
+        background-color: var(--bg-main);
+        color: var(--text-main);
+      }
+      body.theme-light {
+        background-color: var(--bg-main);
+        color: var(--text-main);
+      }
+      .text-shadow-cinematic {
+        text-shadow:
+          0 4px 20px rgba(0, 0, 0, 0.98),
+          0 2px 8px rgba(0, 0, 0, 0.95);
+      }
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.1);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #333;
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #e50914;
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      .premium-card {
+        background-color: var(--bg-card);
+        border: 1px solid var(--border-color);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .premium-card:hover {
+        background-color: var(--bg-card-hover);
+        transform: translateY(-6px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      }
+      .premium-card-static {
+        border: 1px solid var(--border-color);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .premium-card-static:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      }
+    </style>
+  </head>
+  <body
+    class="theme-dark overflow-x-hidden selection:bg-red-650 selection:text-white"
+  >
+    <div id="root"></div>
+
+    <script type="text/babel" data-presets="env,react">
+      const { useState, useEffect, useRef, useCallback } = React;
+
+      const GITHUB_MOVIES_URL = "./peliculas.json";
+      const GITHUB_STORE_URL = "./tienda_config.json";
+
+      const BACKUP_MOVIES = [
+        {
+          id: "st-5",
+          title: "Stranger Things 5",
+          platform: "Netflix",
+          type: "Serie de TV",
+          overview: "La temporada final en Hawkins.",
+          rating: 8.9,
+          releaseYear: "2026",
+          duration: "Temporada Final",
+          genres: ["Ciencia Ficción", "Drama"],
+          backdropUrl:
+            "https://image.tmdb.org/t/p/w1280/56v2dnL56CNm6CHgmqXfw88llm6.jpg",
+        },
+      ];
+
+      const BACKUP_SERVICES = [
+        {
+          id: "netflix",
+          name: "Netflix",
+          color: "#E50914",
+          plan: "Plan Premium 4K",
+          price: "16.00",
+          logoUrl:
+            "https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg",
+          features: "Calidad 4K HDR\nPerfiles estables con PIN",
+          btnText: "#ffffff",
+          status: "Disponible",
+          badge: "",
+        },
+        {
+          id: "disney",
+          name: "Disney+",
+          color: "#0063E5",
+          plan: "Plan Estándar",
+          price: "10.00",
+          logoUrl:
+            "https://upload.wikimedia.org/wikipedia/commons/3/3e/Disney%2B_logo.svg",
+          features: "Disney, Pixar y Marvel",
+          btnText: "#ffffff",
+          status: "Disponible",
+          badge: "",
+        },
+        {
+          id: "max",
+          name: "Max",
+          color: "#002BE7",
+          plan: "Plan Platino",
+          price: "12.00",
+          logoUrl:
+            "https://upload.wikimedia.org/wikipedia/commons/c/ce/Max_logo.svg",
+          features: "Catálogo de HBO",
+          btnText: "#ffffff",
+          status: "Disponible",
+          badge: "",
+        },
+      ];
+
+      const BACKUP_PAYMENTS = [
+        {
+          id: "prexpe",
+          name: "Prexpe",
+          logo: "https://i.imgur.com/hYH6MS2.png",
+          qrs: ["./img/qr_prexpe.jpeg"],
+          instructions: "Transfiere de inmediato escaneando QR.",
+        },
+        {
+          id: "yape",
+          name: "Yape",
+          logo: "https://i.imgur.com/xmJIlY1.png",
+          qrs: ["./img/qr_yape.jpg"],
+          instructions: "Escanea nuestro código de Yape.",
+        },
+        {
+          id: "plin",
+          name: "Plin",
+          logo: "https://i.imgur.com/39r84Q8.png",
+          qrs: ["./img/qr_plin.jpg"],
+          instructions: "Escanea el QR para transferir a Plin.",
+        },
+      ];
+
+      const BACKUP_SOCIALS = {
+        whatsappPhone: "51910213402",
+        facebook: "javascript:void(0)",
+        whatsappGroup: "javascript:void(0)",
+        tiktok: "javascript:void(0)",
+      };
+
+      const BACKUP_SOCIALS_ARRAY = [
+        { id: "soc-fb", platform: "Facebook", url: "javascript:void(0)" },
+        { id: "soc-wa", platform: "WhatsApp", url: "javascript:void(0)" },
+        { id: "soc-tk", platform: "TikTok", url: "javascript:void(0)" },
+      ];
+
+      const PLATFORM_THEMES = {
+        Netflix: {
+          brandColor: "from-red-600 to-red-800",
+          accentBg: "bg-red-600",
+        },
+        "Disney+": {
+          brandColor: "from-cyan-500 to-blue-600",
+          accentBg: "bg-cyan-500",
+        },
+        Crunchyroll: {
+          brandColor: "from-amber-500 to-orange-600",
+          accentBg: "bg-amber-500",
+        },
+        Max: {
+          brandColor: "from-indigo-600 to-purple-800",
+          accentBg: "bg-indigo-650",
+        },
+      };
+
+      const getFeaturesList = (features) => {
+        if (!features) return [];
+        if (Array.isArray(features)) return features;
+        return features
+          .split("\n")
+          .map((f) => f.trim())
+          .filter(Boolean);
+      };
+
+      const PlatformLogo = ({
+        platform,
+        sizeClass = "h-8 md:h-11",
+        shopCatalog = [],
+      }) => {
+        const srv =
+          shopCatalog?.find(
+            (s) => s.name.toLowerCase() === platform?.toLowerCase(),
+          ) ||
+          BACKUP_SERVICES.find(
+            (s) => s.name.toLowerCase() === platform?.toLowerCase(),
+          );
+        if (srv && srv.logoUrl)
+          return (
+            <img
+              src={srv.logoUrl}
+              alt={platform}
+              className={`${sizeClass} w-auto object-contain filter drop-shadow-sm`}
+            />
+          );
+        return (
+          <span
+            className={`font-black uppercase tracking-wider ${sizeClass} text-white`}
+          >
+            {platform}
+          </span>
+        );
+      };
+
+      const SocialIconConfig = (platform) => {
+        const p = platform.toLowerCase();
+        if (p.includes("facebook"))
+          return {
+            bg: "bg-[#1877F2] hover:bg-[#166fe5]",
+            ring: "shadow-blue-600/20",
+            svg: (
+              <svg
+                className="h-4 w-4 md:h-4.5 md:w-4.5 fill-current"
+                viewBox="0 0 24 24"
+              >
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+              </svg>
+            ),
+          };
+        if (p.includes("whatsapp"))
+          return {
+            bg: "bg-[#25D366] hover:bg-[#20ba53]",
+            ring: "shadow-emerald-500/20",
+            svg: (
+              <svg
+                className="h-4 w-4 md:h-4.5 md:w-4.5 fill-current"
+                viewBox="0 0 24 24"
+              >
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.715.248-1.325.173-1.451-.074-.125-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+              </svg>
+            ),
+          };
+        if (p.includes("tiktok"))
+          return {
+            bg: "bg-[#010101] hover:bg-[#111] ring-1 ring-[#FE2C55]/30",
+            ring: "shadow-black/40",
+            svg: (
+              <svg
+                className="h-4 w-4 md:h-4.5 md:w-4.5 fill-current"
+                viewBox="0 0 24 24"
+              >
+                <path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.17-2.81-.74-3.94-1.69-.22-.19-.42-.38-.62-.59v7.02c.02 4.39-3.18 8.41-7.61 9.07-4.58.74-9.22-2.1-10.45-6.55C-1.57 12.92.83 7.8 5.2 6.13c1.23-.47 2.57-.59 3.86-.34v4.18c-1.34-.33-2.82-.09-3.95.74-.95.69-1.48 1.83-1.48 3.01.01 2.21 2 4.02 4.21 3.99 2.25-.03 4.02-1.92 3.99-4.17V0c.23.02.47.02.7.02z" />
+              </svg>
+            ),
+          };
+        if (p.includes("telegram"))
+          return {
+            bg: "bg-[#2AABEE] hover:bg-[#229ED9]",
+            ring: "shadow-sky-500/20",
+            svg: (
+              <svg
+                className="h-4 w-4 md:h-4.5 md:w-4.5 fill-current"
+                viewBox="0 0 24 24"
+              >
+                <path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.888-.667 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+              </svg>
+            ),
+          };
+        if (p.includes("instagram"))
+          return {
+            bg: "bg-gradient-to-tr from-[#f09433] via-[#e6683c] to-[#bc1888] hover:opacity-90",
+            ring: "shadow-pink-500/20",
+            svg: (
+              <svg
+                className="h-4 w-4 md:h-4.5 md:w-4.5 fill-current"
+                viewBox="0 0 24 24"
+              >
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+              </svg>
+            ),
+          };
+        if (p.includes("youtube"))
+          return {
+            bg: "bg-[#FF0000] hover:bg-[#cc0000]",
+            ring: "shadow-red-600/20",
+            svg: (
+              <svg
+                className="h-4 w-4 md:h-4.5 md:w-4.5 fill-current"
+                viewBox="0 0 24 24"
+              >
+                <path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+              </svg>
+            ),
+          };
+
+        return {
+          bg: "bg-neutral-800 hover:bg-neutral-700",
+          ring: "shadow-neutral-900/20",
+          svg: (
+            <svg
+              className="h-4 w-4 text-white"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth="2.5"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"
+              />
+            </svg>
+          ),
+        };
+      };
+
+      const App = () => {
+        const [movies, setMovies] = useState(BACKUP_MOVIES);
+        const [currentIndex, setCurrentIndex] = useState(0);
+        const [slideProgress, setSlideProgress] = useState(0);
+        const [themeMode, setThemeMode] = useState("dark");
+
+        const [storeServices, setStoreServices] = useState(BACKUP_SERVICES);
+        const [slideSpeed, setSlideSpeed] = useState(6000);
+        const [whatsappPhone, setWhatsappPhone] = useState(
+          BACKUP_SOCIALS.whatsappPhone,
+        );
+        const [paymentMethods, setPaymentMethods] = useState(BACKUP_PAYMENTS);
+        const [socialsArray, setSocialsArray] = useState(BACKUP_SOCIALS_ARRAY);
+
+        const [logoType, setLogoType] = useState("text");
+        const [logoText, setLogoText] = useState("Jean Streaming");
+        const [logoUrl, setLogoUrl] = useState("");
+
+        const [selectedCheckoutService, setSelectedCheckoutService] =
+          useState(null);
+        const [activeQrMethod, setActiveQrMethod] = useState(null);
+        const [promoIndex, setPromoIndex] = useState(0);
+
+        const progressInterval = useRef(null);
+        const touchStartX = useRef(null);
+        const touchEndX = useRef(null);
+
+        useEffect(() => {
+          const fetchAllData = async () => {
+            const noCacheParams =
+              window.location.protocol === "file:"
+                ? ""
+                : `?t=${new Date().getTime()}`;
+            try {
+              const resMovies = await fetch(
+                `${GITHUB_MOVIES_URL}${noCacheParams}`,
+              );
+              if (resMovies.ok) {
+                const dataMovies = await resMovies.json();
+                if (Array.isArray(dataMovies) && dataMovies.length > 0)
+                  setMovies(dataMovies);
+              }
+            } catch (e) {
+              console.log("Usando valores por defecto (Catálogo).");
+            }
+
+            try {
+              const resStore = await fetch(
+                `${GITHUB_STORE_URL}${noCacheParams}`,
+              );
+              if (resStore.ok) {
+                const data = await resStore.json();
+                if (data) {
+                  if (data.globalSettings) {
+                    if (data.globalSettings.slideSpeed)
+                      setSlideSpeed(data.globalSettings.slideSpeed);
+                    if (data.globalSettings.whatsappPhone)
+                      setWhatsappPhone(data.globalSettings.whatsappPhone);
+                    if (data.globalSettings.logoType)
+                      setLogoType(data.globalSettings.logoType);
+                    if (data.globalSettings.logoText)
+                      setLogoText(data.globalSettings.logoText);
+                    if (data.globalSettings.logoUrl)
+                      setLogoUrl(data.globalSettings.logoUrl);
+                  }
+                  if (Array.isArray(data.services) && data.services.length > 0)
+                    setStoreServices(data.services);
+                  if (
+                    Array.isArray(data.paymentMethods) &&
+                    data.paymentMethods.length > 0
+                  )
+                    setPaymentMethods(data.paymentMethods);
+
+                  if (data.socialsArray) {
+                    setSocialsArray(data.socialsArray);
+                  } else if (data.socials) {
+                    const arr = [];
+                    if (data.socials.facebook)
+                      arr.push({
+                        id: "soc-fb",
+                        platform: "Facebook",
+                        url: data.socials.facebook,
+                      });
+                    if (data.socials.whatsappGroup)
+                      arr.push({
+                        id: "soc-wa",
+                        platform: "WhatsApp",
+                        url: data.socials.whatsappGroup,
+                      });
+                    if (data.socials.tiktok)
+                      arr.push({
+                        id: "soc-tk",
+                        platform: "TikTok",
+                        url: data.socials.tiktok,
+                      });
+                    setSocialsArray(arr);
+                  }
+                }
+              }
+            } catch (e) {
+              console.log("Usando valores por defecto (Tienda).");
+            }
+          };
+          fetchAllData();
+        }, []);
+
+        useEffect(() => {
+          const promoInterval = setInterval(
+            () => setPromoIndex((prev) => (prev === 0 ? 1 : 0)),
+            4000,
+          );
+          return () => clearInterval(promoInterval);
+        }, []);
+
+        useEffect(() => {
+          document.body.className =
+            themeMode === "light"
+              ? "theme-light overflow-x-hidden selection:bg-red-650 selection:text-white"
+              : "theme-dark overflow-x-hidden selection:bg-red-650 selection:text-white";
+        }, [themeMode]);
+
+        const nextSlide = useCallback(() => {
+          if (movies.length === 0) return;
+          setCurrentIndex((prev) =>
+            prev === movies.length - 1 ? 0 : prev + 1,
+          );
+          setSlideProgress(0);
+        }, [movies.length]);
+
+        const prevSlide = () => {
+          if (movies.length === 0) return;
+          setCurrentIndex((prev) =>
+            prev === 0 ? movies.length - 1 : prev - 1,
+          );
+          setSlideProgress(0);
+        };
+
+        useEffect(() => {
+          if (movies.length === 0 || activeQrMethod) return;
+          const updateRate = 100;
+          const step = (updateRate / slideSpeed) * 100;
+
+          progressInterval.current = setInterval(() => {
+            setSlideProgress((prev) => {
+              if (prev >= 100) {
+                nextSlide();
+                return 0;
+              }
+              return prev + step;
+            });
+          }, updateRate);
+
+          return () => {
+            if (progressInterval.current)
+              clearInterval(progressInterval.current);
+          };
+        }, [nextSlide, movies.length, slideSpeed, activeQrMethod]);
+
+        const handleTouchStart = (e) => {
+          touchStartX.current = e.touches[0].clientX;
+        };
+        const handleTouchMove = (e) => {
+          touchEndX.current = e.touches[0].clientX;
+        };
+        const handleTouchEnd = () => {
+          if (!touchStartX.current || !touchEndX.current) return;
+          const diff = touchStartX.current - touchEndX.current;
+          if (diff > 50) {
+            nextSlide();
+            setSlideProgress(0);
+            if (progressInterval.current)
+              clearInterval(progressInterval.current);
+          } else if (diff < -50) {
+            prevSlide();
+            setSlideProgress(0);
+            if (progressInterval.current)
+              clearInterval(progressInterval.current);
+          }
+          touchStartX.current = null;
+          touchEndX.current = null;
+        };
+
+        const currentMovie = movies[currentIndex] || BACKUP_MOVIES[0];
+        const activeTheme =
+          PLATFORM_THEMES[currentMovie?.platform] || PLATFORM_THEMES["Netflix"];
+
+        const getWaMessage = () => {
+          if (!selectedCheckoutService) return "";
+          const isAgotado =
+            selectedCheckoutService.status === "Agotado" ||
+            selectedCheckoutService.badge?.toUpperCase() === "SIN STOCK";
+          return isAgotado
+            ? encodeURIComponent(
+                `¡Hola Jean Streaming! Veo que no hay disponibilidad de cuentas de *${selectedCheckoutService.name}* (${selectedCheckoutService.plan}). ¿Cuándo volverán a tener stock?`,
+              )
+            : encodeURIComponent(
+                `¡Hola Jean Streaming! Deseo adquirir el plan *${selectedCheckoutService.plan}* de *${selectedCheckoutService.name}*. Adjunto mi comprobante de pago para la activación inmediata.`,
+              );
+        };
+
+        return (
+          <div className="min-h-screen relative transition-colors duration-500 flex flex-col justify-between">
+            {/* MODAL DEL CÓDIGO QR EN PANTALLA COMPLETA */}
+            {activeQrMethod && (
+              <div className="fixed inset-0 z-[200] flex flex-col items-center justify-center p-4 bg-black/95 backdrop-blur-2xl animate-fade-in overflow-hidden h-screen w-screen">
+                <button
+                  onClick={() => setActiveQrMethod(null)}
+                  className="absolute top-4 right-4 text-white hover:text-red-500 transition-colors bg-neutral-900/50 rounded-full p-2 z-50 active:scale-95"
+                >
+                  <svg
+                    className="w-6 h-6 md:w-8 md:h-8"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M6 18L18 6M6 6l12 12"
+                    />
+                  </svg>
+                </button>
+
+                <div className="w-full max-w-xl flex flex-col items-center justify-center h-full max-h-[85vh] py-4 text-center">
+                  <div className="space-y-1 mb-4 flex-shrink-0">
+                    <h3 className="text-xl md:text-2xl font-black text-white uppercase tracking-wider">
+                      Escanea y Paga
+                    </h3>
+                    <p className="text-neutral-400 text-xs md:text-sm max-w-sm mx-auto px-4">
+                      {activeQrMethod.instructions}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-row items-center justify-center gap-4 md:gap-8 w-full max-h-[45vh] md:max-h-[50vh] overflow-hidden flex-shrink py-2">
+                    {activeQrMethod.qrs.map((qr, i) => {
+                      if (!qr) return null;
+                      return (
+                        <img
+                          key={i}
+                          src={qr}
+                          alt={`QR ${activeQrMethod.name} ${i + 1}`}
+                          referrerPolicy="no-referrer"
+                          className="max-h-full max-w-[42vw] md:max-w-[240px] h-auto object-contain rounded-2xl drop-shadow-[0_15px_30px_rgba(0,0,0,0.7)] border border-white/5"
+                        />
+                      );
+                    })}
+                  </div>
+
+                    <div className="w-full max-w-md px-4 mt-6 flex-shrink-0">
+                      <button
+                        onClick={() => window.open(`https://wa.me/${whatsappPhone}?text=${getWaMessage()}`, "_blank", "noopener,noreferrer")}
+                        className="w-full py-3.5 md:py-4 bg-[#25D366] hover:bg-[#20ba53] text-white font-black text-xs md:text-sm uppercase tracking-widest rounded-2xl transition-transform transform hover:-translate-y-0.5 shadow-xl shadow-emerald-500/20 flex items-center justify-center gap-2 active:scale-95"
+                      >
+                        {SocialIconConfig("whatsapp").svg} PAGAR Y CONTACTAR
+                      </button>
+                    </div>
+                </div>
+              </div>
+            )}
+
+            {/* NAVEGACIÓN SUPERIOR FIJA */}
+            {!selectedCheckoutService && (
+              <header
+                className={`fixed top-0 left-0 w-full z-50 px-6 py-4 md:px-12 flex justify-between items-center transition-colors duration-500 backdrop-blur-md border-b ${themeMode === "light" ? "bg-white/80 border-slate-200 shadow-sm" : "bg-black/50 border-white/5"}`}
+              >
+                <div className="flex items-center gap-8">
+                  {logoType === "image" && logoUrl ? (
+                    <img
+                      src={logoUrl}
+                      alt={logoText || "Logo Jean Streaming"}
+                      className="h-7 md:h-8 w-auto object-contain max-w-[160px] cursor-pointer hover:scale-105 transition-transform duration-300"
+                      onClick={() =>
+                        window.scrollTo({ top: 0, behavior: "smooth" })
+                      }
+                      onError={(e) => {
+                        e.target.style.display = "none";
+                      }}
+                    />
+                  ) : (
+                    <span
+                      onClick={() =>
+                        window.scrollTo({ top: 0, behavior: "smooth" })
+                      }
+                      className="text-red-655 font-black text-2xl md:text-3xl tracking-tighter cursor-pointer hover:scale-105 transition-transform duration-300 select-none"
+                    >
+                      {logoText || "Jean Streaming"}
+                    </span>
+                  )}
+                  <nav
+                    className={`hidden md:flex items-center gap-6 text-sm font-bold uppercase tracking-wider ${themeMode === "light" ? "text-neutral-500" : "text-neutral-300"}`}
+                  >
+                    <span
+                      className={`transition-colors cursor-pointer ${themeMode === "light" ? "text-neutral-900 hover:text-red-655" : "text-white hover:text-red-500"}`}
+                      onClick={() =>
+                        window.scrollTo({ top: 0, behavior: "smooth" })
+                      }
+                    >
+                      Estrenos
+                    </span>
+                    <span
+                      className={`transition-colors cursor-pointer ${themeMode === "light" ? "text-neutral-900 hover:text-red-655" : "text-white hover:text-red-500"}`}
+                      onClick={() =>
+                        document
+                          .getElementById("tienda-section")
+                          ?.scrollIntoView({ behavior: "smooth" })
+                      }
+                    >
+                      Tienda Oficial
+                    </span>
+                  </nav>
+                </div>
+                <div className="flex items-center gap-4">
+                  <button
+                    onClick={() =>
+                      setThemeMode(themeMode === "light" ? "dark" : "light")
+                    }
+                    className={`p-2.5 rounded-full border transition-all ${themeMode === "light" ? "border-neutral-300 text-neutral-600 hover:text-black hover:border-black bg-white/50" : "border-neutral-600 text-neutral-300 hover:text-white hover:border-white bg-black/40"}`}
+                    title="Alternar Tema"
+                  >
+                    {themeMode === "light" ? (
+                      <svg
+                        className="h-5 w-5"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        strokeWidth="2.5"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+                        />
+                      </svg>
+                    ) : (
+                      <svg
+                        className="h-5 w-5"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        strokeWidth="2.5"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.364l-.707-.707M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                        />
+                      </svg>
+                    )}
+                  </button>
+                </div>
+              </header>
+            )}
+
+            {/* SLIDER SUPERIOR CINEMÁTICO (ALTURA AUMENTADA Y PROTECCIÓN DE HEADER) */}
+            <section
+              className={`${selectedCheckoutService ? "fixed inset-0 z-0 h-screen" : "relative w-full h-[70vh] min-h-[500px] md:h-[80vh] block overflow-hidden bg-black select-none"}`}
+              onTouchStart={
+                !selectedCheckoutService ? handleTouchStart : undefined
+              }
+              onTouchMove={
+                !selectedCheckoutService ? handleTouchMove : undefined
+              }
+              onTouchEnd={!selectedCheckoutService ? handleTouchEnd : undefined}
+            >
+              {movies.map((movie, index) => {
+                const isCurrent = index === currentIndex;
+                return (
+                  <div
+                    key={movie.id || index}
+                    className={`absolute inset-0 transition-opacity duration-[1200ms] ease-in-out ${isCurrent ? "opacity-100 z-10" : "opacity-0 z-0"}`}
+                  >
+                    <img
+                      src={movie.backdropUrl}
+                      alt={movie.title}
+                      referrerPolicy="no-referrer"
+                      className={`w-full h-full object-cover object-center transform transition-transform duration-[8000ms] ease-out ${isCurrent ? "scale-105" : "scale-100"}`}
+                      onError={(e) => {
+                        e.target.src =
+                          "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1600&q=80";
+                      }}
+                    />
+                    <div
+                      className={`absolute inset-0 transition-colors duration-700 ${selectedCheckoutService ? "bg-black/65 backdrop-blur-md" : themeMode === "light" ? "bg-gradient-to-t from-slate-50 via-black/40 to-transparent" : "bg-gradient-to-t from-neutral-950 via-neutral-950/50 to-transparent"}`}
+                    />
+                    {!selectedCheckoutService && (
+                      <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/20 to-transparent" />
+                    )}
+                  </div>
+                );
+              })}
+
+              {!selectedCheckoutService && movies.length > 0 && (
+                <>
+                  <div
+                    className={`absolute bottom-0 left-0 w-2/3 h-2/3 rounded-full filter blur-[140px] opacity-20 pointer-events-none transition-all duration-1000 bg-gradient-to-br ${activeTheme.brandColor} z-10`}
+                  />
+
+                  {/* ZONA SEGURA ANTI-OVERLAP (pt-[120px] protege el header fijo) */}
+                  <div className="absolute inset-0 z-20 flex flex-col justify-end w-full max-w-7xl mx-auto px-6 md:px-12 pb-20 pt-[120px] text-white pointer-events-none">
+                    <div className="max-w-4xl space-y-4 pointer-events-auto drop-shadow-xl overflow-hidden">
+                      <PlatformLogo
+                        platform={currentMovie?.platform}
+                        sizeClass="h-8 md:h-12 drop-shadow-lg"
+                        shopCatalog={storeServices}
+                      />
+                      {/* Texto responsivo adaptativo que no rompe la interfaz */}
+                      <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black uppercase tracking-tight leading-[1.05] text-white text-shadow-cinematic drop-shadow-2xl">
+                        {currentMovie?.title}
+                      </h1>
+                    </div>
+                  </div>
+
+                  <div className="absolute bottom-0 left-0 w-full z-30 bg-gradient-to-t from-black/80 to-transparent pt-8 pb-4 px-6 md:px-12 pointer-events-none">
+                    <div className="max-w-7xl mx-auto flex items-center justify-between gap-4 pointer-events-auto">
+                      <div className="flex-1 max-w-sm flex flex-col gap-1.5 ml-auto">
+                        <div className="w-full h-[3px] bg-neutral-800 rounded-full overflow-hidden">
+                          <div
+                            className={`h-full ${activeTheme?.accentBg || "bg-red-655"} transition-all ease-linear`}
+                            style={{ width: `${slideProgress}%` }}
+                          />
+                        </div>
+                        <div className="flex justify-end gap-1.5 pt-1">
+                          {movies.map((_, idx) => (
+                            <button
+                              key={idx}
+                              onClick={() => {
+                                setCurrentIndex(idx);
+                                setSlideProgress(0);
+                              }}
+                              className={`h-2 rounded-full transition-all duration-300 ${idx === currentIndex ? `${activeTheme?.accentBg || "bg-red-655"} w-6` : "bg-neutral-600 w-2 hover:bg-neutral-500"}`}
+                            />
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </>
+              )}
+            </section>
+
+            {/* RENDERIZADO SPA PASO 2: VISTA DE CHECKOUT EN SEGUNDO PLANO */}
+            {selectedCheckoutService ? (
+              <div className="relative z-10 py-10 px-6 md:px-12 animate-fade-in flex flex-col justify-center flex-1">
+                <div className="max-w-7xl mx-auto space-y-8 w-full">
+                  {/* BOTÓN CANCELAR DE ALTO IMPACTO (NUEVO) */}
+                  <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-neutral-900/70 border border-white/5 backdrop-blur-md p-4 rounded-3xl shadow-xl w-full">
+                    <button
+                      onClick={() => setSelectedCheckoutService(null)}
+                      className="flex items-center gap-2.5 text-xs sm:text-sm font-black uppercase tracking-widest text-white transition-all bg-red-650 hover:bg-red-600 shadow-lg shadow-red-600/30 px-6 py-3.5 rounded-2xl hover:-translate-x-1 active:scale-95 shrink-0"
+                    >
+                      <svg
+                        className="w-5 h-5 text-white"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                        strokeWidth="3"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M10 19l-7-7m0 0l7-7m-7 7h18"
+                        ></path>
+                      </svg>
+                      Cancelar Pedido
+                    </button>
+
+                    <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 w-full sm:w-auto mt-2 sm:mt-0">
+                      <span className="text-xs font-black uppercase tracking-wider text-white whitespace-nowrap">
+                        🔥 Únete a nuestra comunidad:
+                      </span>
+                      <div className="flex flex-wrap items-center gap-2 select-none w-full sm:w-auto justify-start sm:justify-end">
+                        {socialsArray.map((soc) => {
+                          if (!soc.url) return null;
+                          const style = SocialIconConfig(soc.platform);
+                          return (
+                            <button
+                              key={soc.id}
+                              onClick={() => { if (!soc.url.includes("javascript:void")) window.open(soc.url, "_blank", "noopener,noreferrer"); }}
+                              className={`flex items-center justify-center gap-1.5 md:gap-2 text-white px-3 py-2 md:px-4 md:py-2.5 rounded-xl font-black uppercase text-[9px] md:text-[10px] tracking-widest transition-transform hover:scale-105 shadow-md active:scale-95 shrink-0 ${style.bg} ${style.ring}`}
+                            >
+                              {style.svg} {soc.platform}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-16 items-start">
+                    <div className="lg:col-span-4">
+                      <div className="sticky top-24 space-y-6">
+                        <span className="text-red-500 font-black text-xs uppercase tracking-widest block drop-shadow-md">
+                          Suscripción Elegida
+                        </span>
+
+                        <div
+                          className="premium-card-static rounded-3xl p-6 md:p-8 flex flex-col relative overflow-hidden h-full bg-[#16161a]/90 backdrop-blur-xl border border-white/10 shadow-2xl"
+                          style={{
+                            borderTopWidth: "5px",
+                            borderTopStyle: "solid",
+                            borderTopColor:
+                              selectedCheckoutService.status === "Agotado"
+                                ? "#404040"
+                                : selectedCheckoutService.color,
+                          }}
+                        >
+                          <div className="h-10 mb-5 flex items-center justify-start brand-logo-container">
+                            <PlatformLogo
+                              platform={selectedCheckoutService.name}
+                              sizeClass="h-8 md:h-10"
+                              shopCatalog={storeServices}
+                              isGrayscale={
+                                selectedCheckoutService.status === "Agotado"
+                              }
+                            />
+                          </div>
+                          <div className="text-[11px] uppercase font-bold tracking-widest mb-1 text-neutral-400">
+                            {selectedCheckoutService.plan}
+                          </div>
+                          <div className="flex items-baseline gap-1 mb-8">
+                            <span className="text-base font-bold text-neutral-400">
+                              S/
+                            </span>
+                            <span className="text-4xl md:text-5xl font-black tracking-tight text-white">
+                              {selectedCheckoutService.price}
+                            </span>
+                            <span className="text-xs font-medium text-neutral-400 ml-1">
+                              {selectedCheckoutService.period
+                                ? `/ ${selectedCheckoutService.period}`
+                                : selectedCheckoutService.plan
+                                      ?.toLowerCase()
+                                      .includes("anual")
+                                  ? "/ anual"
+                                  : "/ mes"}
+                            </span>
+                          </div>
+                          <ul className="space-y-3.5 mb-2">
+                            {getFeaturesList(
+                              selectedCheckoutService.features,
+                            ).map((feature, i) => (
+                              <li
+                                key={i}
+                                className="flex items-start gap-3 text-sm font-medium opacity-90 text-white"
+                              >
+                                <span
+                                  className="text-lg leading-none mt-[-2px]"
+                                  style={{
+                                    color: selectedCheckoutService.color,
+                                  }}
+                                >
+                                  •
+                                </span>
+                                <span className="leading-snug">{feature}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+
+                        <button
+                          onClick={() => window.open(`https://wa.me/${whatsappPhone}?text=${getWaMessage()}`, "_blank", "noopener,noreferrer")}
+                          className="w-full py-4 bg-[#25D366] hover:bg-[#20ba53] text-white font-black text-sm uppercase tracking-widest rounded-2xl transition-all shadow-xl shadow-emerald-500/20 text-center flex items-center justify-center gap-3 transform hover:-translate-y-1 active:scale-95"
+                        >
+                          {SocialIconConfig("whatsapp").svg} Pagar y contactar
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="lg:col-span-8 space-y-8 animate-fade-in mt-6 lg:mt-0">
+                      <div className="space-y-1.5 text-center md:text-left drop-shadow-lg">
+                        <span className="text-red-500 font-black text-xs uppercase tracking-widest block">
+                          Pasarela Segura
+                        </span>
+                        <h3 className="text-3xl md:text-4xl font-black uppercase tracking-tight text-white">
+                          Elige cómo pagar
+                        </h3>
+                        <p className="text-sm text-neutral-300 font-medium">
+                          Haz clic en el logotipo de tu billetera o banco para
+                          visualizar el código QR de pago en pantalla completa.
+                        </p>
+                      </div>
+
+                      {/* ICONOS DE PAGO CHECKOUT (CUADRADOS GIGANTES PARA LLENAR EL ESPACIO Y QUE NUNCA SE DEFORMEN) */}
+                      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 w-full py-4">
+                        {paymentMethods.map((method) => {
+                          if (!method.logo) return null;
+                          return (
+                            <div
+                              key={method.id}
+                              onClick={() => setActiveQrMethod(method)}
+                              className="aspect-square flex items-center justify-center p-6 sm:p-8 bg-neutral-900/60 border border-white/10 hover:bg-neutral-800 rounded-3xl cursor-pointer transition-all hover:scale-105 shadow-xl backdrop-blur-md w-full"
+                            >
+                              {/* LA MAGIA: width y height al 100%, pero con max-h para evitar que sea muy gigante en PC, y object-contain para no deformar jamás a Binance */}
+                              <img
+                                src={method.logo}
+                                alt={method.name}
+                                referrerPolicy="no-referrer"
+                                className="w-full h-full max-h-[70px] sm:max-h-[90px] object-contain drop-shadow-md"
+                              />
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              /* VISTA PRINCIPAL (INDEX) */
+              <div className="flex-1 flex flex-col justify-between">
+                {/* AUTO-SLIDER PROMOCIONAL REDUCIDO Y FLUIDO */}
+                <section
+                  className={`py-6 px-6 md:px-12 border-b transition-colors duration-500 relative overflow-hidden h-[160px] md:h-[150px] shrink-0 ${themeMode === "light" ? "bg-white border-slate-200" : "bg-neutral-900/20 border-white/5"}`}
+                >
+                  <div
+                    className={`absolute inset-0 flex flex-col items-center justify-center w-full px-4 transition-opacity duration-1000 ${promoIndex === 0 ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"}`}
+                  >
+                    <div className="space-y-1 mb-2 text-center mt-2">
+                      <h3 className="text-lg md:text-xl font-black uppercase tracking-tight text-[var(--text-main)]">
+                        Medios de Pago
+                      </h3>
+                    </div>
+                    <div className="flex flex-wrap justify-center items-center gap-4 sm:gap-6 md:gap-10 w-full max-w-5xl mx-auto px-4 pb-4">
+                      {paymentMethods.map((method) => {
+                        if (!method.logo) return null;
+                        return (
+                          <div
+                            key={method.id}
+                            className="flex justify-center items-center shrink-0"
+                          >
+                            <img
+                              src={method.logo}
+                              alt={method.name}
+                              referrerPolicy="no-referrer"
+                              className="w-auto h-[30px] sm:h-[35px] md:h-[45px] lg:h-[50px] max-w-[90px] sm:max-w-[100px] md:max-w-[130px] lg:max-w-[150px] object-contain transition-transform hover:scale-110 drop-shadow-sm cursor-pointer"
+                            />
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div
+                    className={`absolute inset-0 flex flex-col items-center justify-center w-full px-4 transition-opacity duration-1000 ${promoIndex === 1 ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"}`}
+                  >
+                    <div className="space-y-3 mb-3 text-center mt-2 max-w-2xl">
+                      <h3 className="text-lg md:text-xl font-black uppercase tracking-tight text-[var(--text-main)]">
+                        Sé parte de nuestra comunidad
+                      </h3>
+                    </div>
+
+                    <div className="flex flex-wrap justify-center items-center gap-3 w-full max-w-4xl px-4 pb-4">
+                      {socialsArray.map((soc) => {
+                        if (!soc.url) return null;
+                        const style = SocialIconConfig(soc.platform);
+                        return (
+                          <button
+                            key={soc.id}
+                            onClick={() => { if (!soc.url.includes("javascript:void")) window.open(soc.url, "_blank", "noopener,noreferrer"); }}
+                            className={`flex items-center justify-center gap-1.5 md:gap-2 text-white px-4 py-2.5 md:px-6 md:py-3.5 rounded-xl font-black uppercase text-[9px] md:text-[11px] tracking-widest transition-transform hover:scale-105 shadow-md active:scale-95 shrink-0 ${style.bg} ${style.ring}`}
+                          >
+                            {style.svg} {soc.platform}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="absolute bottom-2 w-full flex justify-center gap-1.5">
+                    {[0, 1].map((idx) => (
+                      <button
+                        key={idx}
+                        onClick={() => setPromoIndex(idx)}
+                        className={`h-1.5 rounded-full transition-all duration-300 ${idx === promoIndex ? "bg-[var(--text-muted)] w-4" : "bg-[var(--border-color)] w-1.5"}`}
+                      />
+                    ))}
+                  </div>
+                </section>
+
+                {/* SECCIÓN: TIENDA OFICIAL (PADDING REDUCIDO) */}
+                <section
+                  id="tienda-section"
+                  className="pt-8 pb-16 md:pt-12 md:pb-20 px-6 md:px-12 flex-1"
+                >
+                  <div className="max-w-[1400px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    {storeServices.map((service) => {
+                      const featuresList = getFeaturesList(service.features);
+                      const isAgotado =
+                        service.status === "Agotado" ||
+                        service.badge?.toUpperCase() === "SIN STOCK";
+
+                      return (
+                        <div
+                          key={service.id}
+                          className={`premium-card rounded-3xl p-6 md:p-8 flex flex-col relative overflow-hidden h-full ${themeMode === "light" ? "bg-white border-slate-200/80 shadow-lg shadow-slate-100" : "bg-[#16161a] border-transparent"} ${isAgotado ? "opacity-80" : ""}`}
+                          style={{
+                            borderTopWidth: "5px",
+                            borderTopStyle: "solid",
+                            borderTopColor: isAgotado
+                              ? "#404040"
+                              : service.color,
+                          }}
+                        >
+                          {(service.badge || isAgotado) && (
+                            <div
+                              className={`absolute top-4 right-4 z-20 text-[9px] font-black uppercase px-2.5 py-1.5 rounded-md tracking-wider shadow-md ${isAgotado ? "bg-neutral-800 border border-neutral-700 text-neutral-400" : service.badge?.toUpperCase() === "OFERTA" ? "bg-gradient-to-r from-red-655 to-orange-500 text-white animate-pulse" : "bg-gradient-to-r from-blue-500 to-indigo-600 text-white"}`}
+                            >
+                              {isAgotado ? "SIN STOCK" : service.badge}
+                            </div>
+                          )}
+                          <div className="h-10 mb-5 flex items-center justify-start brand-logo-container">
+                            <PlatformLogo
+                              platform={service.name}
+                              sizeClass="h-8 md:h-10"
+                              shopCatalog={storeServices}
+                              isGrayscale={isAgotado}
+                            />
+                          </div>
+                          <div className="text-[11px] uppercase font-bold tracking-widest mb-1 text-[var(--text-muted)]">
+                            {service.plan}
+                          </div>
+                          <div className="flex items-baseline gap-1 mb-8">
+                            <span className="text-base font-bold text-[var(--text-muted)]">
+                              S/
+                            </span>
+                            <span className="text-4xl md:text-5xl font-black tracking-tight text-[var(--text-main)]">
+                              {service.price}
+                            </span>
+                            <span className="text-xs font-medium text-[var(--text-muted)] ml-1">
+                              {service.period
+                                ? `/ ${service.period}`
+                                : service.plan?.toLowerCase().includes("anual")
+                                  ? "/ anual"
+                                  : "/ mes"}
+                            </span>
+                          </div>
+                          <ul className="space-y-3.5 flex-grow mb-8">
+                            {featuresList.map((feature, i) => (
+                              <li
+                                key={i}
+                                className="flex items-start gap-3 text-sm font-medium opacity-90 text-[var(--text-main)]"
+                              >
+                                <span
+                                  className="text-lg leading-none mt-[-2px]"
+                                  style={{
+                                    color: isAgotado
+                                      ? "#606060"
+                                      : service.color,
+                                  }}
+                                >
+                                  •
+                                </span>
+                                <span className="leading-snug">{feature}</span>
+                              </li>
+                            ))}
+                          </ul>
+                          <button
+                            onClick={() => {
+                              setSelectedCheckoutService(service);
+                              window.scrollTo({ top: 0, behavior: "instant" });
+                            }}
+                            className="w-full py-4 rounded-xl font-black text-sm uppercase transition-all hover:brightness-110 shadow-lg text-center block active:scale-95"
+                            style={{
+                              backgroundColor: isAgotado
+                                ? "#2e2e33"
+                                : service.color,
+                              color: isAgotado
+                                ? "#8a8a93"
+                                : service.btnText || "#ffffff",
+                              border: isAgotado ? "1px solid #43434d" : "none",
+                            }}
+                          >
+                            {isAgotado
+                              ? "Consultar Stock ⚡"
+                              : "Adquirir Cuenta"}
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </section>
+              </div>
+            )}
+
+            {/* FOOTER */}
+            <footer
+              className="py-12 border-t shrink-0"
+              style={{ borderColor: "var(--border-color)" }}
+            >
+              <div className="text-center text-sm font-medium opacity-60" style={{ color: themeMode === "light" ? "#475569" : "var(--text-main)" }}>
+                <p>
+                  © {new Date().getFullYear()} {"GV Jean Pool"} - Todos los
+                  derechos reservados.
+                </p>
+              </div>
+            </footer>
+          </div>
+        );
+      };
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(<App />);
+    </script>
+    <!--Start of Tawk.to Script-->
+    <script type="text/javascript">
+      var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+      (function(){
+        var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+        s1.async=true;
+        s1.src='https://embed.tawk.to/6b0629b5097f533d015aa60e/default';
+        s1.charset='UTF-8';
+        s1.setAttribute('crossorigin','*');
+        s0.parentNode.insertBefore(s1,s0);
+      })();
+    </script>
+    <!--End of Tawk.to Script-->
+  </body>
+</html>

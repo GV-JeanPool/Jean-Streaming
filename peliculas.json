@@ -1,0 +1,100 @@
+[
+  {
+    "id": "tmdb-284725-tv",
+    "title": "No aptos para trabajar",
+    "platform": "Disney+",
+    "type": "Serie de TV",
+    "overview": "Cinco veinteañeros, obsesionados con su trabajo, luchan por alcanzar el éxito profesional y, si les queda tiempo, la felicidad personal en el barrio más glamuroso de Manhattan, Murray Hill.",
+    "rating": 4.4,
+    "releaseYear": "2026",
+    "duration": "Nueva Temporada",
+    "genres": [
+      "Comedia"
+    ],
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/ysYPo1JqzHiHoIHpW9wXCtvY1LW.jpg",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/jNCxoCmUA3RSru461HaygE1HJrh.jpg"
+  },
+  {
+    "id": "tmdb-278573-tv",
+    "title": "La corona perfecta",
+    "platform": "Disney+",
+    "type": "Serie de TV",
+    "overview": "En una Corea moderna con una monarquía constitucional, una heredera de Chaebol y un príncipe impotente contraen un matrimonio por contrato, descubriendo el amor y el coraje mientras enfrentan barreras sociales y cicatrices personales.",
+    "rating": 9,
+    "releaseYear": "2026",
+    "duration": "Nueva Temporada",
+    "genres": [
+      "Comedia",
+      "Drama"
+    ],
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/6ekykPwvAywJRjFEnUoCFWTO9O3.jpg",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/51EIbzw2pvsi73UXGtuHaZGJfQa.jpg"
+  },
+  {
+    "id": "tmdb-276161-tv",
+    "title": "Así aprenderás",
+    "platform": "Netflix",
+    "type": "Serie de TV",
+    "overview": "Cuando ya nadie respeta nada en las escuelas, un equipo de inspectores llega para poner las cosas en orden con enseñanzas estrictas y efectivas que no aparecen en los libros.",
+    "rating": 9.4,
+    "releaseYear": "2026",
+    "duration": "Nueva Temporada",
+    "genres": [
+      "Acción y Aventura",
+      "Drama",
+      "Comedia"
+    ],
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/vyG93jhmPL7tBIhRtCLa5mdBKob.jpg",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/lG83nWVT7cHl3nSxonaYhOjqyWH.jpg"
+  },
+  {
+    "id": "tmdb-1358005-movie",
+    "title": "Turbulencia en la oficina",
+    "platform": "Netflix",
+    "type": "Película",
+    "overview": "Jennifer Lopez y Brett Goldstein protagonizan esta comedia romántica picante sobre un amor secreto de oficina y los enredos de dos adictos al trabajo deciden seguir su corazón.",
+    "rating": 6.5,
+    "releaseYear": "2026",
+    "duration": "2h 05m",
+    "genres": [
+      "Romance",
+      "Comedia"
+    ],
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/1N5yz1IDw6Ci8le1YgeM6xtBijA.jpg",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/tTGToWluGxIsQJzRJCkCqhfjVtd.jpg"
+  },
+  {
+    "id": "tmdb-1582770-movie",
+    "title": "Dhurandhar: The Revenge",
+    "platform": "Netflix",
+    "type": "Película",
+    "overview": "Hamza Ali Mazari, cuya verdadera identidad es Jaskirat Singh Rangi, continúa su operación encubierta en el mundo criminal de Pakistán mientras rastrea a Majo.",
+    "rating": 7.3,
+    "releaseYear": "2026",
+    "duration": "2h 05m",
+    "genres": [
+      "Acción",
+      "Crimen",
+      "Suspenso"
+    ],
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/gRoZG3Z0zJxgElmTsVHOl2dNYXe.jpg",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/hsJG5r6etrMNwW00BVp4NC7zi67.jpg"
+  },
+  {
+    "id": "tmdb-1198994-movie",
+    "title": "¡Ayuda!",
+    "platform": "Disney+",
+    "type": "Película",
+    "overview": "Después de que un accidente de avión deje varados en una isla remota a una capaz empleada y a su molesto jefe, ella deberá utilizar sus habilidades de supervivencia para mantenerlos a ambos con vida, a pesar de su difícil relación.",
+    "rating": 7.1,
+    "releaseYear": "2026",
+    "duration": "2h 05m",
+    "genres": [
+      "Terror",
+      "Suspenso",
+      "Comedia"
+    ],
+    "backdropUrl": "https://image.tmdb.org/t/p/w1280/gCmfeKmEAZBP5gcXpiqb0gii9rS.jpg",
+    "posterUrl": "https://image.tmdb.org/t/p/w500/xzM7ixyJvqvW4le3SHYq8JsqGMK.jpg"
+  }
+]

@@ -1,0 +1,305 @@
+{
+  "globalSettings": {
+    "slideSpeed": 6500,
+    "whatsappPhone": "51910213402",
+    "logoType": "text",
+    "logoText": "Jean Streaming",
+    "logoUrl": ""
+  },
+  "services": [
+    {
+      "id": "netflix",
+      "name": "Netflix",
+      "color": "#E50914",
+      "plan": "Plan Premium 4K",
+      "price": "16.00",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg",
+      "features": [
+        "Calidad 4K HDR",
+        "Perfiles estables con PIN",
+        "Evasión de bloqueo de hogar"
+      ],
+      "btnText": "#ffffff",
+      "status": "Disponible",  
+      "badge": "Agotado"
+    },
+    {
+      "id": "disney",
+      "name": "Disney+",
+      "color": "#0063E5",
+      "plan": "Disney+ Estándar",
+      "price": "10.00",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Disney%2B_logo.svg",
+      "features": [
+        "Disney, Pixar y Marvel",
+        "Películas y Series",
+        "Resolución 1080p"
+      ],
+      "btnText": "#ffffff",
+      "status": "Disponible", 
+      "badge": ""
+    },  
+    {
+      "id": "disney-premium",
+      "name": "Disney+",
+      "color": "#0063E5",
+      "plan": "Disney+ Premium",
+      "price": "12.00",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Disney%2B_logo.svg",
+      "features": [
+        "Disney, Pixar y Marvel",
+        "Deportes por ESPN",
+        "Resolución 4K HDR"
+      ],
+      "btnText": "#ffffff",
+      "status": "Disponible",
+      "badge": ""
+    },
+        {
+      "id": "max-estandar",
+      "name": "HBO Max",
+      "color": "#002BE7",
+      "plan": "HBO Max Estándar",
+      "price": "10.00",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Max_logo.svg",
+      "features": [
+        "Catálogo de HBO y DC",
+        "Resolución Full HD",
+        "Estabilidad garantizada"
+      ],
+      "btnText": "#ffffff",
+      "status": "Disponible",
+      "badge": ""
+    },
+    {
+      "id": "max",
+      "name": "HBO Max",
+      "color": "#002BE7",
+      "plan": "HBO Max Platino",
+      "price": "12.00",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Max_logo.svg",
+      "features": [
+        "Catálogo de HBO y DC",
+        "Estabilidad garantizada",
+        "Resolución Full HD"
+      ],
+      "btnText": "#ffffff",
+      "status": "Disponible",
+      "badge": ""
+    },
+    {
+      "id": "prime",
+      "name": "Prime Video",
+      "color": "#00A8E1",
+      "plan": "Plan Mensual",
+      "price": "10.00",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/Prime_Video_logo_%282024%29.svg",
+      "features": [
+        "Series originales",
+        "Calidad 4K HDR",
+        "Sin anuncios"
+      ],
+      "btnText": "#000000",
+      "status": "Disponible",
+      "badge": ""
+    },
+    {
+      "id": "spotify",
+      "name": "Spotify",
+      "color": "#1DB954",
+      "plan": "Premium Individual",
+      "price": "17.00",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/2/26/Spotify_logo_with_text.svg",
+      "features": [
+        "Música sin anuncios",
+        "Escucha sin conexión",
+        "Audio de alta calidad"
+      ],
+      "btnText": "#000000",
+      "status": "Disponible",
+      "badge": "Agotado"
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube",
+      "color": "#FF0000",
+      "plan": "Premium Individual",
+      "price": "12.00",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b8/YouTube_Logo_2017.svg",
+      "features": [
+        "Videos sin anuncios",
+        "YouTube Music incluido",
+        "Reproducción en 2do plano"
+      ],
+      "btnText": "#ffffff",
+      "status": "Disponible",
+      "badge": "Agotado"
+    },
+    {
+      "id": "paramount",
+      "name": "Paramount+",
+      "color": "#0064FF",
+      "plan": "Paramount+ UFC",
+      "price": "15.00",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Paramount%2B_logo.png",
+      "features": [
+        "Películas de éxito",
+        "Deportes en vivo",
+        "Contenido de Nickelodeon"
+      ],
+      "btnText": "#ffffff",
+      "status": "Disponible",
+      "badge": ""
+    },
+    {
+      "id": "vix",
+      "name": "VIX",
+      "color": "#FF6B00",
+      "plan": "Vix Premium",
+      "price": "10.00",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6a/ViX_Logo.svg",
+      "features": [
+        "Liga MX exclusiva",
+        "Liga Española",
+        "Telenovelas premium"
+      ],
+      "btnText": "#ffffff",
+      "status": "Disponible",
+      "badge": ""
+    },
+    {
+      "id": "canva",
+      "name": "Canva",
+      "color": "#00C4CC",
+      "plan": "Canva Pro Edu",
+      "period": "anual",
+      "price": "20.00",
+      "logoUrl": "https://pngdownload.io/wp-content/uploads/2023/12/Canva-Logo-Design-Platform-Emblem-PNG-Transparent-Recognizable-and-Creative-2048x939.webp",
+      "features": [
+        "Herramientas Pro de diseño",
+        "Plantillas infinitas",
+        "Activación en tu propio correo"
+      ],
+      "btnText": "#000000",
+      "status": "Disponible",
+      "badge": ""
+    },
+    {
+      "id": "appletv",
+      "name": "Apple TV+",
+      "color": "#ffffff",
+      "plan": "Apple TV+",
+      "price": "15.00",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/Apple_TV_Plus_Logo.svg",
+      "features": [
+        "Producciones originales",
+        "Calidad visual premium",
+        "Alta fidelidad"
+      ],
+      "btnText": "#000000",
+      "status": "Disponible",
+      "badge": ""
+    },
+    {
+      "id": "viki",
+      "name": "Rakuten Viki",
+      "color": "#0056D2",
+      "plan": "Viki Pass",
+      "price": "10.00",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Rakuten_Viki_Logo_2019.svg",
+      "features": [
+        "Doramas sin anuncios",
+        "Calidad HD",
+        "Estrenos exclusivos"
+      ],
+      "btnText": "#ffffff",
+      "status": "Disponible",
+      "badge": ""
+    },
+    {
+      "id": "crunchyroll-premium",
+      "name": "Crunchyroll",
+      "color": "#F47521",
+      "plan": "Premium",
+      "price": "10.00",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Crunchyroll.svg",
+      "features": [
+        "Sin publicidad",
+        "Múltiples dispositivos simultáneos",
+        "Catálogo completo de anime"
+      ],
+      "btnText": "#000000",
+      "status": "Disponible",
+      "badge": ""
+    },
+    {
+      "id": "iptv-premium",
+      "name": "IPTV Smarters Pro",
+      "color": "#0063E5",
+      "plan": "IPTV Premium",
+      "price": "12.00",
+      "logoUrl": "https://f5mas.com/wp-content/uploads/2023/04/iptv-smarters-pro-1.jpg.webp",
+      "features": [
+        "Canales en vivo 4K",
+        "Películas y Series",
+        "Deportes VOD"
+      ],
+      "btnText": "#ffffff",
+      "status": "Disponible",
+      "badge": "Agotado"
+    }
+  ],
+  "paymentMethods": [
+    {
+      "id": "prexpe",
+      "name": "Prexpe",
+      "logo": "https://i.imgur.com/hYH6MS2.png",
+      "qrs": [
+        "./img/qr_prexpe.jpeg"
+      ],
+      "instructions": "Transfiere de inmediato escaneando nuestro código QR de Prexpe."
+    },
+    {
+      "id": "yape",
+      "name": "Yape",
+      "logo": "https://i.imgur.com/xmJIlY1.png",
+      "qrs": [
+        "./img/qr_yape.jpg"
+      ],
+      "instructions": "Escanea nuestro código QR de Yape desde tu celular."
+    },
+    {
+      "id": "plin",
+      "name": "Plin",
+      "logo": "https://i.imgur.com/39r84Q8.png",
+      "qrs": [
+        "./img/qr_plin.jpg"
+      ],
+      "instructions": "Escanea nuestro QR interoperable para transferir directamente a nuestro Plin."
+    }
+  ],
+  "socialsArray": [
+    {
+      "id": "soc-fb",
+      "platform": "Facebook",
+      "url": "javascript:void(0)"
+    },
+    {
+      "id": "soc-wa",
+      "platform": "WhatsApp",
+      "url": "javascript:void(0)"
+    },
+    {
+      "id": "soc-tk",
+      "platform": "TikTok",
+      "url": "javascript:void(0)"
+    }
+  ],
+  "metaTags": {
+    "title": "Jean Streaming",
+    "description": "Adquiere cuentas de streaming estables y garantizadas de Netflix, Disney+, Prime Video, Max y más.",
+    "keywords": "streaming premium, netflix barato peru, yape, plin, Prexpe",
+    "ogImage": "https://gv-jeanpool.github.io/Jean-Streaming/img/JP.ico",
+    "ogTitle": "Jean Streaming | Cuentas Streaming 4K"
+  }
+}
