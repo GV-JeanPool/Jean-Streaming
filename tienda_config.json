@@ -17,7 +17,7 @@
       "features": [
         "Calidad 4K HDR",
         "Perfiles estables con PIN",
-        "Evasión de bloqueo de hogar"
+        "Contenido exclusivo"
       ],
       "btnText": "#ffffff",
       "status": "Disponible",  
@@ -224,8 +224,8 @@
       "price": "10.00",
       "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Crunchyroll.svg",
       "features": [
-        "Sin publicidad",
-        "Múltiples dispositivos simultáneos",
+        "Sin anuncios",
+        "Descargas offline",
         "Catálogo completo de anime"
       ],
       "btnText": "#000000",
@@ -248,6 +248,22 @@
       "status": "Disponible",
       "badge": ""
     },
+    {
+    "id": "eset-nod32",
+    "name": "ESET NOD32",
+    "color": "#D71920",
+    "plan": "ESET NOD32 Antivirus",
+    "price": "10.00",
+    "logoUrl": "https://www.horizontes-informatica.com/wp-content/uploads/2023/06/cabecera_nod32.png",
+    "features": [
+        "Antivirus y antimalware",
+        "Detección en tiempo real",
+        "Protección contra ransomware"
+    ],
+    "btnText": "#FFFFFF",
+    "status": "Disponible",
+    "badge": ""
+  },
     {
       "id": "iptv-premium",
       "name": "IPTV Smarters Pro",
