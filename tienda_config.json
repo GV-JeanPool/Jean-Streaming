@@ -278,7 +278,7 @@
       ],
       "btnText": "#ffffff",
       "status": "Disponible",
-      "badge": "Agotado"
+      "badge": ""
     }
   ],
   "paymentMethods": [
