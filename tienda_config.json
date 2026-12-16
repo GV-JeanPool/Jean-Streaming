@@ -12,7 +12,7 @@
       "name": "Netflix",
       "color": "#E50914",
       "plan": "Plan Premium 4K",
-      "period": "30 dias",
+      "period": "1 Perfil / 1 Dispositivo / 30 días",
       "price": "16.00",
       "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg",
       "features": [
@@ -29,7 +29,7 @@
       "name": "Disney+",
       "color": "#0063E5",
       "plan": "Disney+ Estándar",
-      "period": "30 dias",
+      "period": "1 Perfil / 1 Dispositivo / 30 días",
       "price": "10.00",
       "logoUrl": "https://cdn.brandfetch.io/idhQlYRiX2/theme/dark/logo.svg?c=1dxbfHSJFAPEGdCLU4o5B",
       "features": [
@@ -46,7 +46,7 @@
       "name": "Disney+",
       "color": "#0063E5",
       "plan": "Disney+ Premium",
-      "period": "30 dias",
+      "period": "1 Perfil / 1 Dispositivo / 30 días",
       "price": "12.00",
       "logoUrl": "https://cdn.brandfetch.io/idhQlYRiX2/theme/dark/logo.svg?c=1dxbfHSJFAPEGdCLU4o5B",
       "features": [
@@ -63,7 +63,7 @@
       "name": "HBO Max",
       "color": "#002BE7",
       "plan": "HBO Max Estándar",
-      "period": "30 dias",
+      "period": "1 Perfil / 1 Dispositivo / 30 días",
       "price": "10.00",
       "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Max_logo.svg",
       "features": [
@@ -80,7 +80,7 @@
       "name": "HBO Max",
       "color": "#002BE7",
       "plan": "HBO Max Platino",
-      "period": "30 dias",
+      "period": "1 Perfil / 1 Dispositivo / 30 días",
       "price": "12.00",
       "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Max_logo.svg",
       "features": [
@@ -97,7 +97,7 @@
       "name": "Prime Video",
       "color": "#00A8E1",
       "plan": "Plan Mensual",
-      "period": "30 dias",
+      "period": "1 Perfil / 1 Dispositivo / 30 días",
       "price": "10.00",
       "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/Prime_Video_logo_%282024%29.svg",
       "features": [
@@ -114,7 +114,7 @@
       "name": "Spotify",
       "color": "#1DB954",
       "plan": "Premium Individual",
-      "period": "mes",
+      "period": "1 Perfil / 1 Dispositivo / 1 mes",
       "price": "17.00",
       "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/2/26/Spotify_logo_with_text.svg",
       "features": [
@@ -131,7 +131,7 @@
       "name": "YouTube",
       "color": "#FF0000",
       "plan": "Premium Individual",
-      "period": "mes",
+      "period": "1 Perfil / 1 Dispositivo / 1 mes",
       "price": "12.00",
       "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b8/YouTube_Logo_2017.svg",
       "features": [
@@ -148,7 +148,7 @@
       "name": "Paramount+",
       "color": "#0064FF",
       "plan": "Paramount+ UFC",
-      "period": "mes",
+      "period": "1 Perfil / 1 Dispositivo / 1 mes",
       "price": "12.00",
       "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Paramount%2B_logo.png",
       "features": [
@@ -165,7 +165,7 @@
       "name": "VIX",
       "color": "#FF6B00",
       "plan": "Vix Premium",
-      "period": "mes",
+      "period": "1 Perfil / 1 Dispositivo / 1 mes",
       "price": "10.00",
       "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6a/ViX_Logo.svg",
       "features": [
@@ -182,7 +182,7 @@
       "name": "Canva",
       "color": "#00C4CC",
       "plan": "Canva Pro Edu",
-      "period": "anual",
+      "period": "1 Correo / 1 año",
       "price": "20.00",
       "logoUrl": "https://cdn.brandfetch.io/id9mVQlyB1/theme/dark/logo.svg?c=1dxbfHSJFAPEGdCLU4o5B",
       "features": [
@@ -199,7 +199,7 @@
       "name": "Apple TV+",
       "color": "#ffffff",
       "plan": "Apple TV+",
-      "period": "30 dias",
+      "period": "1 Perfil / 1 Dispositivo / 1 mes",
       "price": "15.00",
       "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/Apple_TV_Plus_Logo.svg",
       "features": [
@@ -216,7 +216,7 @@
       "name": "Rakuten Viki",
       "color": "#0056D2",
       "plan": "Viki Pass",
-      "period": "mes",
+      "period": "1 Perfil / 1 Dispositivo / 1 mes",
       "price": "10.00",
       "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Rakuten_Viki_Logo_2019.svg",
       "features": [
@@ -233,7 +233,7 @@
       "name": "Crunchyroll",
       "color": "#F47521",
       "plan": "Premium",
-      "period": "mes",
+      "period": "1 Perfil / 1 Dispositivo / 1 mes",
       "price": "10.00",
       "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Crunchyroll.svg",
       "features": [
@@ -250,7 +250,7 @@
       "name": "ChatGPT Plus",
       "color": "#10A37F",
       "plan": "ChatGPT Plus Compartida",
-      "period": "mes",
+      "period": "1 Perfil / 1 Dispositivo / 1 mes",
       "price": "20.00",
       "logoUrl": "https://cdn.prod.website-files.com/627cdcca8bc0d22df9b2672f/691ec9eaa3d1ca55743910c5_ChatGpt-logo.png",
       "features": [
@@ -267,7 +267,7 @@
     "name": "ESET NOD32",
     "color": "#00C4CC",
     "plan": "ESET NOD32 Antivirus",
-    "period": "30 dias",
+    "period": "1 PC / 30 días",
     "price": "10.00",
     "logoUrl": "https://www.horizontes-informatica.com/wp-content/uploads/2023/06/cabecera_nod32.png",
     "features": [
@@ -284,7 +284,7 @@
       "name": "Capcut Pro",
       "color": "#ffffff",
       "plan": "Capcut Pro",
-      "period": "mes",
+      "period": "2 Dispositivos / 1 mes",
       "price": "30.00",
       "logoUrl": "https://cdn.brandfetch.io/idUmqKFgE3/theme/light/logo.svg?c=1dxbfHSJFAPEGdCLU4o5B",
       "features": [
@@ -301,7 +301,7 @@
       "name": "IPTV Smarters Pro",
       "color": "#0063E5",
       "plan": "IPTV Premium",
-      "period": "mes",
+      "period": "1 Perfil / 1 Dispositivo / 1 mes",
       "price": "12.00",
       "logoUrl": "https://f5mas.com/wp-content/uploads/2023/04/iptv-smarters-pro-1.jpg.webp",
       "features": [
