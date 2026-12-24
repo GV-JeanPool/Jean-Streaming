@@ -267,8 +267,8 @@
     "name": "ESET NOD32",
     "color": "#00C4CC",
     "plan": "ESET NOD32 Antivirus",
-    "period": "1 PC / 30 días",
-    "price": "10.00",
+    "period": "1 PC / 1 año",
+    "price": "70.00",
     "logoUrl": "https://www.horizontes-informatica.com/wp-content/uploads/2023/06/cabecera_nod32.png",
     "features": [
         "Antivirus y antimalware",
